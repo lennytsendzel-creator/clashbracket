@@ -218,20 +218,25 @@ function home(){
    +railHTML(vids,false)
    +railHTML(vids.concat(PRESETS.filter(function(p){return p.type==='food'})),true)
    +`<div class="cat-tabs"><button class="on" onclick="start(PRESETS[0])">🥷 Combats perso vs perso</button><button onclick="start(PRESETS[1])">📚 Manga vs Manga</button><button onclick="start(PRESETS[2])">🛡 Team vs Team</button><button onclick="go('genv')">✨ Générer un bracket</button><button onclick="go('create')">＋ Créer le mien</button></div>`
-   +secHTML('🥷 Combats perso vs perso','Lancer','start(PRESETS[0])',railCards(PRESETS[0]))
-   +secHTML('📚 Manga vs Manga','Lancer','start(PRESETS[1])',railCards(PRESETS[1]))
-   +secHTML('🛡 Team vs Team','Lancer','start(PRESETS[2])',railCards(PRESETS[2]))
-   +(mine.length?secHTML('🗂 Mes brackets',null,'',mine.map(function(p,i){return card(p,String(i),'startMine')}).join('')):'')
+   +secHTML('🥷 Combats perso vs perso','Lancer','start(PRESETS[0])',railCards(PRESETS[0],0))
+   +secHTML('📚 Manga vs Manga','Lancer','start(PRESETS[1])',railCards(PRESETS[1],1))
+   +secHTML('🛡 Team vs Team','Lancer','start(PRESETS[2])',railCards(PRESETS[2],2))
+   +(mine.length?secHTML('🗂 Mes brackets','Tout voir','home()',mine.map(function(p,i){return `<div class="card" style="cursor:default">${thumbOf(p)?`<img src="https://i.ytimg.com/vi/${thumbOf(p)}/hqdefault.jpg">`:`<div class="no">${p.icon||'🏆'}</div>`}<div class="cbody"><div class="tag">${p.type==='video'?'🎞 Vidéo':'🍽 Aliments'} · ${p.items.length}</div><h4>${esc(p.title)}</h4><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="pri" onclick="startMine(${i})">⚔️</button><button onclick="tierMine(${i})">📊</button><button onclick="blindMine(${i})">🎧</button></div></div></div>`}).join('')):'')
    +`<div class="sec"><h3>🍽 Côté cuisine</h3><div class="more" onclick="start(PRESETS[3])">Ouvrir →</div></div><p class="hint">Mode aliments, sans vidéo : fruits, légumes et plats s'affrontent en duels.</p>`
    +liveBanner();
 }
-function railCards(p){
-  return p.items.slice(0,10).map(function(it,k){const t=ytId(it.url||LK[it.q||it.name+' '+it.src]||'');
-   return `<div class="card" onclick="startOne(${arguments.length},${JSON.stringify(p.title)})" style="cursor:pointer">${t?`<img src="https://i.ytimg.com/vi/${t}/hqdefault.jpg">`:`<div class="no">${it.emoji||'⚔️'}</div>`}<div class="cbody"><div class="tag">Combat ${k+1}</div><h4>${esc(it.name)}</h4></div></div>`}).join('');
+function railCards(p,idx){
+  return p.items.slice(0,12).map(function(it,k){const t=ytId(it.url||LK[it.q||it.name+' '+it.src]||'');
+   return `<div class="card" onclick="start(PRESETS[${idx}])">${t?`<img src="https://i.ytimg.com/vi/${t}/hqdefault.jpg">`:`<div class="no">${it.emoji||'⚔️'}</div>`}<div class="cbody"><div class="tag">Combat ${k+1}</div><h4>${esc(it.name)}</h4></div></div>`}).join('');
 }
 function liveBanner(){return (typeof L!=='undefined'&&L)?`<div class="live"><b><span class="live-dot"></span>Salon ${L.code} en cours</b><div class="hint">Lien spectateurs : ${location.origin}/v/${L.code} <button onclick="navigator.clipboard.writeText('${location.origin}/v/${L.code}')">Copier</button></div></div>`:''}
+function secHTML(title,more,fn,html){
+  return `<div class="sec"><h3>${title}</h3>`+(more?`<div class="more" onclick="${fn||'home()'}">${more} →</div>`:'')+`</div><div class="cards">${html}</div>`;
+}
 function startPreset(i){start(PRESETS[i])}
-function startMine(i){start(store.get()[i])}
+function startMine(i){const a=store.get();if(!a[i])return home();start(a[i])}
+function tierMine(i){const a=store.get();if(a[i])tierlist(a[i])}
+function blindMine(i){const a=store.get();if(a[i])blind(a[i])}
 function startOne(a,b){}
 function spotlight(){const all=[...PRESETS,...store.get()];if(!all.length)return;start(all[Math.floor(Math.random()*all.length)])}
 const tile=(p,ref,extra='')=>{const im=p.items.map(i=>ytId(i.url||LK[i.q||i.name+' '+i.src]||'')).find(Boolean);
