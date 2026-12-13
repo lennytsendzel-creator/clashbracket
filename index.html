@@ -5,58 +5,101 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClashBracket · Tournois vidéos & aliments</title>
 <style>
-:root{--bg:#0e0f1a;--card:#191b2e;--card2:#222542;--ac:#ff3d71;--ac2:#7c5cff;--tx:#f2f3ff;--mut:#9a9dc0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 20% 0,#1d1740,var(--bg) 50%);color:var(--tx);min-height:100vh}
-header{display:flex;gap:16px;align-items:center;padding:14px 24px;border-bottom:1px solid #2a2d4d;position:sticky;top:0;background:#0e0f1acc;backdrop-filter:blur(8px);z-index:5;flex-wrap:wrap}
-header h1{margin:0;font-size:22px;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+:root{--bg:#0a0a0c;--panel:#121215;--panel2:#17171b;--panel3:#1e1e23;--tx:#f0f0f2;--mut:#8d8d96;--ac:#7d8fa8;--ac2:#5c6b80;--line:#ffffff12}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-20%;z-index:-2;background:
+ radial-gradient(700px 480px at 15% 0%,rgba(125,143,168,.20),transparent 62%),
+ radial-gradient(620px 420px at 85% 8%,rgba(92,107,128,.18),transparent 64%),
+ radial-gradient(700px 520px at 50% 105%,rgba(70,80,100,.14),transparent 62%);
+ animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,-36px,0) scale(1.07)}}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px;
+ mask-image:radial-gradient(80% 60% at 50% 0%,#000,transparent 75%);animation:grain 8s linear infinite}
+@keyframes grain{to{background-position:26px 26px}}
+header{display:flex;gap:14px;align-items:center;padding:14px 26px;background:#0a0a0cd9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:9;border-bottom:1px solid var(--line);animation:down .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes down{from{opacity:0;transform:translateY(-14px)}}
+header h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.3px;cursor:pointer;display:flex;align-items:center;gap:9px}
+header h1 span{background:linear-gradient(92deg,#e6e9ee,#9aa6b8 65%);-webkit-background-clip:text;background-clip:text;color:transparent}
 nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
-button,.btn{background:var(--card2);color:var(--tx);border:1px solid #33376a;padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{border-color:var(--ac2)}
-.pri{background:linear-gradient(90deg,var(--ac),var(--ac2));border:0;font-weight:700}
-main{max-width:1150px;margin:0 auto;padding:24px}
-h2{margin:8px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.tile{background:var(--card);border:1px solid #2a2d4d;border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
-.tile:hover{transform:translateY(-3px);border-color:var(--ac)}
-.tile .big{font-size:40px}.tile small{color:var(--mut)}
-.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ac2);margin-right:4px}
-.badge.food{background:#e8a317;color:#111}
-input,select,textarea{background:#12142a;color:var(--tx);border:1px solid #33376a;border-radius:8px;padding:9px;font-size:14px;width:100%}
-label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
-.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+button,.btn{background:#ffffff10;color:var(--tx);border:1px solid var(--line);padding:9px 16px;border-radius:500px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;transition:.18s}
+button:hover,.btn:hover{background:#ffffff1c;transform:translateY(-1px)}
+.pri{background:linear-gradient(92deg,#dfe4ea,#a9b5c4);color:#14161a;font-weight:800;border-color:transparent;box-shadow:0 6px 22px #0008}
+.pri:hover{box-shadow:0 10px 30px #e6e9ee22;transform:translateY(-2px)}
+main{max-width:1180px;margin:0 auto;padding:30px 22px 70px;animation:up .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+h2{font-size:33px;font-weight:800;letter-spacing:-1px;margin:10px 0 16px;animation:up .5s both}
+h3{font-size:19px;font-weight:700;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.tile{background:linear-gradient(165deg,#191920,#101013);border:1px solid var(--line);border-radius:18px;padding:0 18px 18px;transition:.28s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;animation:up .5s both}
+.tile::after{content:'';position:absolute;inset:0;background:radial-gradient(360px 200px at 78% 0,rgba(169,181,196,.16),transparent 70%);opacity:0;transition:.35s}
+.tile:hover{transform:translateY(-7px);border-color:#ffffff2e;box-shadow:0 22px 46px #000c}
+.tile:hover::after{opacity:1}
+.tile .big{font-size:40px;height:104px;display:flex;align-items:center;justify-content:center;margin:0 -18px 12px;background:linear-gradient(150deg,#22222b,#15151a);position:relative;overflow:hidden}
+.tile .big::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 16px);animation:shine 5s linear infinite}
+@keyframes shine{to{transform:translateX(46px)}}
+.tile:hover .big{transform:scale(1.03)}
+.tile h3{margin:6px 0 6px;font-size:17px;font-weight:700}
+.tile small{color:var(--mut);font-size:13px}
+.badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:500px;background:#3a4150;color:#e6e9ee;text-transform:uppercase;letter-spacing:.5px}
+.badge.food{background:#4a4636;color:#eae0c4}
+input,select,textarea{background:#1b1b20;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:14px;width:100%;transition:.15s}
+input:focus,select:focus{outline:none;border-color:#8d99a8;background:#202027}
+label{font-size:12px;color:var(--mut);display:block;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center;animation:up .4s both}
 .row input:nth-child(1){flex:2}.row input:nth-child(2){flex:3}.row input:nth-child(3),.row input:nth-child(4){flex:1;min-width:0}
-.duel{display:grid;grid-template-columns:1fr 60px 1fr;gap:12px;align-items:center}
-.vs{font-size:28px;font-weight:900;text-align:center;color:var(--ac)}
-.side{background:var(--card);border:2px solid #2a2d4d;border-radius:18px;padding:12px;text-align:center}
-.side:hover{border-color:var(--ac)}
-.vid{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.duel{display:grid;grid-template-columns:1fr 76px 1fr;gap:16px;align-items:center}
+.vs{font-size:26px;font-weight:900;text-align:center;color:#aeb9c9;text-shadow:0 0 24px #a9b5c444;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.side{background:linear-gradient(165deg,#1a1a20,#101014);border:1px solid var(--line);border-radius:20px;padding:13px;text-align:center;transition:.28s cubic-bezier(.2,.8,.2,1);animation:up .5s both;position:relative;overflow:hidden}
+.side::before{content:'';position:absolute;top:0;left:-60%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{55%{left:120%}}
+.side:hover{border-color:#ffffff30;transform:translateY(-6px);box-shadow:0 24px 50px #000d}
+.side.mine{border-color:#a9b5c4;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.95)}}
+.vid{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px #000b;position:relative}
 .vid iframe{width:100%;height:100%;border:0}
-.food-art{font-size:110px;line-height:1;padding:20px 0}
-.food-art img{max-width:100%;max-height:200px;border-radius:12px}
-.side h3{margin:10px 0 2px}.side .src{color:var(--mut);font-size:13px;margin-bottom:10px}
-.prog{height:8px;background:#222542;border-radius:9px;overflow:hidden;margin:6px 0 18px}.prog div{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.champ{text-align:center}.champ .crown{font-size:70px}
-.rounds{display:flex;gap:18px;overflow-x:auto;padding:10px 0}
-.rd{min-width:170px;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
-.m{background:var(--card);border-radius:10px;font-size:13px;overflow:hidden;border:1px solid #2a2d4d}
-.m div{padding:6px 10px}.m .w{background:#2b2f66;font-weight:700}.m .l{opacity:.5}
+.vid::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px #0008}
+.food-art{font-size:108px;line-height:1;padding:24px 0;animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+.food-art img{max-width:100%;max-height:208px;border-radius:14px}
+.side h3{margin:12px 0 2px;font-size:19px}.side .src{color:var(--mut);font-size:12px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+.prog{height:6px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:8px 0 20px}.prog div{height:100%;background:linear-gradient(90deg,#8d99a8,#dfe4ea);transition:width .45s;position:relative}
+.prog div::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sweep 2s linear infinite}
+.champ{text-align:center;animation:up .6s}
+.crown{font-size:76px;animation:floaty 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 28px #000c);display:inline-block}
+@keyframes floaty{50%{transform:translateY(-12px) rotate(-4deg)}}
+.rounds{display:flex;gap:18px;overflow-x:auto;padding:12px 0}
+.rd{min-width:172px;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.m{background:var(--panel2);border-radius:12px;font-size:13px;overflow:hidden;border:1px solid var(--line);animation:up .45s both}
+.m div{padding:8px 12px;transition:.2s}.m .w{background:linear-gradient(90deg,#2a3040,#1b1f29);font-weight:800;color:#e6e9ee}.m .l{opacity:.4}
 .hint{color:var(--mut);font-size:13px}
-@media(max-width:760px){.duel{grid-template-columns:1fr}.vs{font-size:20px}}
+.live{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px}
+.bar{height:26px;background:#ffffff10;border-radius:8px;overflow:hidden;margin:6px 0;position:relative}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5c6b80,#c3ccd8);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.bar span{position:absolute;left:10px;top:4px;font-size:13px;font-weight:700}
+.tr{display:flex;background:var(--panel2);border-radius:12px;margin-bottom:7px;min-height:86px;overflow:hidden;cursor:pointer;transition:.22s;animation:up .4s both}
+.tr:hover{transform:translateX(5px)}
+.tl{width:74px;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:900;color:#14161a}
+.tc{flex:1;display:flex;flex-wrap:wrap;gap:7px;padding:7px}
+.chip{background:var(--panel3);border:2px solid transparent;border-radius:12px;padding:5px;width:112px;text-align:center;font-size:12px;cursor:grab;transition:.22s}
+.chip:hover{background:#26262d;transform:translateY(-3px)}
+.chip img{width:100%;border-radius:8px;display:block}.chip b{font-size:34px;display:block}
+.chip.sel{border-color:#c3ccd8;box-shadow:0 0 20px #c3ccd833;transform:scale(1.06)}
+.big2{width:100%;padding:22px;font-size:19px;font-weight:800;margin:9px 0;border-radius:14px;background:#ffffff10}
+.big2:hover{background:#ffffff1c}
+.side.off{filter:grayscale(1);opacity:.66}
+.ch.ok{background:linear-gradient(92deg,#7f8f7f,#b9c6b9)!important;color:#14161a;animation:pop .45s}
+.ch.ko{background:linear-gradient(92deg,#8a5c5c,#b98d8d)!important;color:#fff;animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .vid.tall{aspect-ratio:9/16;height:460px;width:auto;max-width:100%;margin:auto}
-.live{margin-top:18px;background:var(--card);border:1px dashed var(--ac2);border-radius:12px;padding:12px;font-size:14px}
-.bar{height:22px;background:#222542;border-radius:8px;overflow:hidden;margin:4px 0;position:relative}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}.bar span{position:absolute;left:8px;top:2px;font-size:13px}
-.tr{display:flex;background:var(--card);border-radius:10px;margin-bottom:6px;min-height:84px;overflow:hidden;cursor:pointer}
-.tl{width:70px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#111}
-.tc{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:6px}
-.chip{background:var(--card2);border:2px solid transparent;border-radius:10px;padding:4px;width:110px;text-align:center;font-size:12px;cursor:grab}
-.chip img{width:100%;border-radius:6px;display:block}.chip b{font-size:34px;display:block}.chip.sel{border-color:var(--ac)}
-.big2{width:100%;padding:22px;font-size:20px;margin:8px 0}
-.ch.ok{background:#1f7a3a}.ch.ko{background:#8a1f35}
+@media(max-width:760px){.duel{grid-template-columns:1fr}.vs{font-size:20px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1 onclick="go('home')">⚔️ ClashBracket</h1>
-<nav><button onclick="go('home')">Accueil</button><button onclick="go('create')">+ Créer un bracket</button><button onclick="importJSON()">Importer</button></nav></header>
+<header><h1 onclick="go('home')">⚔️ <span>ClashBracket</span></h1>
+<nav><button onclick="go('home')">Accueil</button><button onclick="go('genv')">✨ Générer</button><button onclick="go('create')">+ Créer un bracket</button><button onclick="importJSON()">Importer</button></nav></header>
 <main id="app"></main>
 
 <script>
@@ -90,19 +133,20 @@ const PRESETS=[
 
 /* ---------- Routeur ---------- */
 let S=null; // tournoi en cours
-function go(v,a){window.scrollTo(0,0);({home,create,play,result,tierv:tierView,blindv:blindView})[v](a)}
+function go(v,a){window.scrollTo(0,0);({home,create,play,result,tierv:tierView,blindv:blindView,genv:genView})[v](a)}
 
 function home(){
   const mine=store.get();
   app.innerHTML=`<h2>Choisis ton tournoi</h2>
-  <p class="hint">Duels en tête-à-tête : vidéos (combats d'anime, scènes de films…) ou aliments (sans vidéo). Chaque vote fait avancer le bracket jusqu'au vainqueur.</p>
+  <div class="hint" style="margin:4px 0 14px">Durée des extraits : <select style="width:auto;display:inline-block;padding:6px" onchange="localStorage.cb_maxd=this.value;MAXD=+this.value"><option value="60" ${MAXD==60?'selected':''}>1 min</option><option value="90" ${MAXD==90?'selected':''}>1 min</option><option value="120" ${MAXD==120?'selected':''}>2 min</option><option value="180" ${MAXD==180?'selected':''}>3 min</option><option value="240" ${MAXD==240?'selected':''}>4 min</option><option value="300" ${MAXD==300?'selected':''}>5 min</option></select></div><p class="hint">Duels en tête-à-tête : vidéos (combats d'anime, scènes de films…) ou aliments (sans vidéo). Chaque vote fait avancer le bracket jusqu'au vainqueur.</p>
   <h3>Modèles</h3><div class="grid">${PRESETS.map((p,i)=>tile(p,`PRESETS[${i}]`)).join('')}</div>
   <h3 style="margin-top:28px">Mes brackets</h3>
   <div class="grid">${mine.length?mine.map((p,i)=>tile(p,`store.get()[${i}]`,`<button onclick="event.stopPropagation();del(${i})">🗑</button> <button onclick="event.stopPropagation();exportJSON(${i})">⬇</button> <button onclick="event.stopPropagation();edit(${i})">✏️</button>`)).join(''):'<p class="hint">Aucun pour l\'instant — crée le tien !</p>'}</div>`;
 }
-const tile=(p,ref,extra='')=>`<div class="tile"><div class="big">${p.icon||'🏆'}</div><h3>${esc(p.title)}</h3>
+const tile=(p,ref,extra='')=>{const im=p.items.map(i=>ytId(i.url||LK[i.q||i.name+' '+i.src]||'')).find(Boolean);
+ return `<div class="tile">${im?`<div style="margin:0 -18px 12px;height:104px;overflow:hidden"><img src="https://i.ytimg.com/vi/${im}/mqdefault.jpg" style="width:100%;height:100%;object-fit:cover;filter:brightness(.66)" onerror="this.parentElement.remove()"></div>`:`<div class="big">${p.icon||'🏆'}</div>`}<h3>${esc(p.title)}</h3>
  <span class="badge ${p.type}">${p.type==='video'?'🎞 Vidéo':'🍽 Aliments'}</span><small>${p.items.length} participants</small>
- <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="pri" onclick="start(${ref})">⚔️ Bracket</button>${p.type==='video'?`<button onclick="autoLinks(${ref})">🔗 Trouver les vidéos</button>`:''}<button onclick="tierlist(${ref})">📊 Tierlist</button><button onclick="blind(${ref})">🎧 Blind test</button></div><div style="margin-top:8px">${extra}</div></div>`;
+ <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="pri" onclick="start(${ref})">⚔️ Bracket</button>${p.type==='video'?`<button onclick="autoLinks(${ref})">🔗 Trouver les vidéos</button>`:''}<button onclick="tierlist(${ref})">📊 Tierlist</button><button onclick="blind(${ref})">🎧 Blind test</button></div><div style="margin-top:8px">${extra}</div></div>`};
 function del(i){const a=store.get();if(confirm('Supprimer ?')){a.splice(i,1);store.set(a);home()}}
 function exportJSON(i){const b=new Blob([JSON.stringify(store.get()[i],null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bracket.json';a.click()}
 function importJSON(){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{const p=JSON.parse(await f.files[0].text());if(!p.items||!p.title)throw 0;const a=store.get();a.push(p);store.set(a);home()}catch{alert('Fichier invalide')}};f.click()}
@@ -152,7 +196,7 @@ async function start(p){
     const todo=p.items.filter(it=>!it.url&&!LK[it.q||it.name+' '+it.src]);
     for(let i=0;i<todo.length;i++){const it=todo[i],q=it.q||it.name+' '+it.src;
       app.innerHTML=`<h2>🎞 Préparation des vidéos…</h2><div class="prog"><div style="width:${i/todo.length*100}%"></div></div><p class="hint">${i+1}/${todo.length} : ${esc(it.name)}</p>`;
-      try{const r=await fetch('/api/find?q='+encodeURIComponent(q+' full fight scene'));if(!r.ok)break;const j=await r.json();
+      try{const r=await fetch('/api/find?q='+encodeURIComponent(q+' short clip'));if(!r.ok)break;const j=await r.json();
         if(j.url){LK[q]=j.url;localStorage.cb_links=JSON.stringify(LK)}}catch{break}}
   }
   start0(p);
@@ -189,10 +233,12 @@ function mediaFor(it,type){
   if(id)return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${ytStart(u)}&rel=0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
   if(/\.(mp4|webm)(\?|$)/i.test(u))return `<div class="vid"><video src="${esc(u)}" controls playsinline style="width:100%;height:100%"></video></div>`;
   if(type==='video')return `<div class="vid"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q||it.name+' '+it.src)}">⚠️ Vidéo non trouvée (serveur + clé YouTube requis) — chercher sur YouTube</a></div>`;
+  const y=ytId(it.url||LK[it.q||it.name+' '+it.src]||'');
+  if(y)return `<div class="vid"><img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover"><a class="btn" target="_blank" rel="noopener" style="position:absolute" href="https://youtu.be/${y}">▶ Lire l'extrait</a></div>`;
   return `<div class="food-art">${it.img?`<img src="${esc(it.img)}" alt="">`:esc(it.emoji||'🍽')}</div>`;
 }
 function side(it,k){
-  return `<div class="side">${mediaFor(it,S.p.type)}<h3>${esc(it.name)}</h3><div class="src">${esc(it.src||'')}</div><button class="pri" onclick="vote(${k})">Voter pour lui ✔</button></div>`;
+  return `<div class="side">${mediaFor(it,S.p.type)}<h3>${esc(it.name)}</h3><div class="src">${esc(it.src||'')}</div><button class="pri" onclick="vote(${k})">Voter pour lui ✔</button> <button onclick="fixT(${k})" title="Régler le moment de départ">⏱</button></div>`;
 }
 function play0(){
   const cur=S.round[S.r],a=cur[S.m*2],b=cur[S.m*2+1];
@@ -204,7 +250,9 @@ function play0(){
 }
 function vote(k){
   const cur=S.round[S.r],a=cur[S.m*2],b=cur[S.m*2+1];
-  S.hist[S.r].push({a,b,w:k?b:a});S.m++;advanceByes();
+  const w=k?b:a,lo=k?a:b,out=document.querySelectorAll('.side')[1-k];
+  if(out){out.classList.add('off');out.style.borderColor='#e2342f';const y=ytId(w.url||LK[w.q||w.name+' '+w.src]||'');out.querySelector('.vid').innerHTML=y?`<img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5)">`:''}
+  S.hist[S.r].push({a,b,w});S.m++;advanceByes();
   const last=S.hist[S.hist.length-1];
   if(S.round[S.r].length===2&&S.m>=1)return go('result');
   go('play');
@@ -229,6 +277,8 @@ function result(){if(L){L.es.close();L=null}
 }
 
 /* ---------- Vote en direct (nécessite server.js) ---------- */
+const YA='autoplay=1&mute=1&playsinline=1&rel=0';
+let MAXD=+(localStorage.cb_maxd||300);
 const LK=JSON.parse(localStorage.cb_links||'{}');
 async function autoLinks(p){
   const todo=p.items.filter(it=>!it.url&&!LK[it.q||it.name+' '+it.src]);
@@ -311,6 +361,44 @@ function bAns(k){
   if(B.done)return;B.done=true;const it=B.q[B.i];if(B.ch[k]===it)B.score++;
   document.querySelectorAll('.ch').forEach((b,j)=>b.classList.add(B.ch[j]===it?'ok':(j===k?'ko':'x')));
   $('#nx').style.display='block';
+}
+
+/* ---------- Générateur ---------- */
+let QF='',Qtype='video';
+const FILT=[
+ {k:'style',l:'Style',o:['shonen','seinen','shojo','isekai','mecha','sport','horreur','comédie','magical girl','arts martiaux']},
+ {k:'epoque',l:'Époque',o:['classiques','années 90','années 2000','années 2010','années 2020','récents']},
+ {k:'scene',l:'Type de scène',o:['combat final','premier affrontement','rivalité','duel d\'épée','combat à mains nues','combat de pouvoirs','boss final','transformation']},
+ {k:'support',l:'Support',o:['anime','film d\'animation','cinéma','jeux vidéo','série live','manga']},
+ {k:'theme',l:'Thème libre',o:['meilleurs openings d\'anime','génériques de dessins animés','boss de jeux vidéo','poursuites en voiture','scènes de rire','fins de film','moments de catch','buts de football','scènes de super-héros','discours de film']}
+];
+const G={style:'shonen',epoque:'années 2010',scene:'combat final',support:'anime',theme:'',n:16,type:'video'};
+function genView(){
+  app.innerHTML=`<h2>✨ Générer un bracket</h2><p class="hint">Le site compose la liste, puis cherche une vidéo courte pour chaque combat.</p>
+  ${FILT.map(g=>`<label>${g.l}</label><div style="display:flex;flex-wrap:wrap;gap:7px">${g.o.map(o=>`<button class="${G[g.k]===o?'pri':''}" onclick="G.${g.k}=${JSON.stringify(o)};genView()">${esc(o)}</button>`).join('')}</div>`).join('')}
+  <label>Type</label><div style="display:flex;gap:7px"><button class="${G.type==='video'?'pri':''}" onclick="G.type='video';genView()">🎞 Vidéos</button><button class="${G.type==='food'?'pri':''}" onclick="G.type='food';genView()">🍽 Aliments</button></div>
+  <label>Participants</label><div style="display:flex;gap:7px">${[8,16,32,64].map(n=>`<button class="${G.n===n?'pri':''}" onclick="G.n=${n};genView()">${n}</button>`).join('')}</div>
+  <p style="margin-top:22px"><button class="pri" onclick="genBuild()">Générer & jouer</button> <button onclick="go('home')">Accueil</button></p>
+  <p class="hint">Combats prévus : ${esc(genQuery())}…</p>`;
+}
+function genQuery(){return [G.theme||G.scene,G.style,G.epoque,G.support].filter(Boolean).join(' ')}
+function genBuild(){
+  QFILT=genQuery();Qtype=G.type;
+  if(G.type==='food'){
+    const E=['🍕','🍔','🍣','🌮','🍝','🍟','🥐','🍨','🍗','🍜','🥞','🥙','🍫','🧀','🥩','🍩','🥗','🍤','🥟','🌯','🍪','🍎','🥑','🍇','🍲','🥧','🍺','🍵','🍞','🥓','🍇','🌰'];
+    const items=E.slice(0,G.n).map((e,i)=>({name:'Plat n°'+(i+1),emoji:e,src:'',url:''}));
+    return start({title:'Aliments — '+QFILT,type:'food',icon:'🍽',items});
+  }
+  const items=Array.from({length:G.n},(_,i)=>({name:QFILT+' #'+(i+1),q:QFILT,src:'',url:''}));
+  start({title:QFILT.charAt(0).toUpperCase()+QFILT.slice(1),type:'video',icon:'✨',items});
+}
+
+function fixT(k){
+  const it=S.round[S.r][S.m*2+k],cur=it.url||LK[it.q||it.name+' '+it.src]||'';
+  const t=prompt('Moment de départ du clip (en secondes) :',ytStart(cur)||0);
+  if(t===null)return;
+  const base=cur.split('#')[0].replace(/([?&])(t|start)=[^&]*/g,'').replace(/[?&]$/,'');
+  it.url=base+'?t='+(parseInt(t,10)||0);go('play');
 }
 
 /* ---------- Démarrage ---------- */
