@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClashBracket · Tournois vidéos & aliments</title>
+<style>
+:root{--bg:#0e0f1a;--card:#191b2e;--card2:#222542;--ac:#ff3d71;--ac2:#7c5cff;--tx:#f2f3ff;--mut:#9a9dc0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 20% 0,#1d1740,var(--bg) 50%);color:var(--tx);min-height:100vh}
+header{display:flex;gap:16px;align-items:center;padding:14px 24px;border-bottom:1px solid #2a2d4d;position:sticky;top:0;background:#0e0f1acc;backdrop-filter:blur(8px);z-index:5;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+button,.btn{background:var(--card2);color:var(--tx);border:1px solid #33376a;padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--ac2)}
+.pri{background:linear-gradient(90deg,var(--ac),var(--ac2));border:0;font-weight:700}
+main{max-width:1150px;margin:0 auto;padding:24px}
+h2{margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid #2a2d4d;border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--ac)}
+.tile .big{font-size:40px}.tile small{color:var(--mut)}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ac2);margin-right:4px}
+.badge.food{background:#e8a317;color:#111}
+input,select,textarea{background:#12142a;color:var(--tx);border:1px solid #33376a;border-radius:8px;padding:9px;font-size:14px;width:100%}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.row input:nth-child(1){flex:2}.row input:nth-child(2){flex:3}.row input:nth-child(3),.row input:nth-child(4){flex:1;min-width:0}
+.duel{display:grid;grid-template-columns:1fr 60px 1fr;gap:12px;align-items:center}
+.vs{font-size:28px;font-weight:900;text-align:center;color:var(--ac)}
+.side{background:var(--card);border:2px solid #2a2d4d;border-radius:18px;padding:12px;text-align:center}
+.side:hover{border-color:var(--ac)}
+.vid{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.vid iframe{width:100%;height:100%;border:0}
+.food-art{font-size:110px;line-height:1;padding:20px 0}
+.food-art img{max-width:100%;max-height:200px;border-radius:12px}
+.side h3{margin:10px 0 2px}.side .src{color:var(--mut);font-size:13px;margin-bottom:10px}
+.prog{height:8px;background:#222542;border-radius:9px;overflow:hidden;margin:6px 0 18px}.prog div{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.champ{text-align:center}.champ .crown{font-size:70px}
+.rounds{display:flex;gap:18px;overflow-x:auto;padding:10px 0}
+.rd{min-width:170px;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.m{background:var(--card);border-radius:10px;font-size:13px;overflow:hidden;border:1px solid #2a2d4d}
+.m div{padding:6px 10px}.m .w{background:#2b2f66;font-weight:700}.m .l{opacity:.5}
+.hint{color:var(--mut);font-size:13px}
+@media(max-width:760px){.duel{grid-template-columns:1fr}.vs{font-size:20px}}
+.vid.tall{aspect-ratio:9/16;height:460px;width:auto;max-width:100%;margin:auto}
+.live{margin-top:18px;background:var(--card);border:1px dashed var(--ac2);border-radius:12px;padding:12px;font-size:14px}
+.bar{height:22px;background:#222542;border-radius:8px;overflow:hidden;margin:4px 0;position:relative}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}.bar span{position:absolute;left:8px;top:2px;font-size:13px}
+.tr{display:flex;background:var(--card);border-radius:10px;margin-bottom:6px;min-height:84px;overflow:hidden;cursor:pointer}
+.tl{width:70px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#111}
+.tc{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:6px}
+.chip{background:var(--card2);border:2px solid transparent;border-radius:10px;padding:4px;width:110px;text-align:center;font-size:12px;cursor:grab}
+.chip img{width:100%;border-radius:6px;display:block}.chip b{font-size:34px;display:block}.chip.sel{border-color:var(--ac)}
+.big2{width:100%;padding:22px;font-size:20px;margin:8px 0}
+.ch.ok{background:#1f7a3a}.ch.ko{background:#8a1f35}
+</style>
+</head>
+<body>
+<header><h1 onclick="go('home')">⚔️ ClashBracket</h1>
+<nav><button onclick="go('home')">Accueil</button><button onclick="go('create')">+ Créer un bracket</button><button onclick="importJSON()">Importer</button></nav></header>
+<main id="app"></main>
+
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='clashbracket_v1';
+const store={get:()=>JSON.parse(localStorage.getItem(KEY)||'[]'),set:v=>localStorage.setItem(KEY,JSON.stringify(v))};
+
+/* ---------- Modèles ----------
+ Les clips vidéo : colle tes liens YouTube (début/fin en secondes facultatifs).
+ Sans lien, la carte propose une recherche YouTube automatique. */
+const V=(n,src,q)=>({name:n,src,url:'',q:q||n+' '+src});
+const PRESETS=[
+ {title:'Films libres de droits (Blender, CC-BY)',type:'video',icon:'🆓',items:[{name:'Sintel',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/eRsGyueVLvQ',q:''},{name:'Tears of Steel',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/R6MlUcmOul8',q:''},{name:'Big Buck Bunny',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/YE7VzlLtp-4',q:''},{name:'Elephants Dream',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/TLkA0RELQ1g',q:''},{name:'Spring',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/WhWc3b3KhnY',q:''},{name:'Sprite Fright',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/_cMxraX_5RE',q:''},{name:'Coffee Run',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/PVGeM40dABA',q:''},{name:'Agent 327',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/mN0zPOpADL4',q:''},{name:'Cosmos Laundromat',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/Y-rmzh0PI3c',q:''},{name:'Caminandes 3 : Llamigos',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/SkVqJ1SGeL0',q:''},{name:'Caminandes 2 : Gran Dillama',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/Z4C82eyhwgU',q:''},{name:'Hero',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/pKmSdY56VtY',q:''},{name:'The Daily Dweebs',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/apiu3pTIwuY',q:''},{name:'Glass Half',src:'© Blender Foundation · CC-BY',url:'https://youtu.be/lqiN98z6Dak',q:''}]},
+  {title:'Meilleurs combats d\'anime',type:'video',icon:'🥷',items:[
+  V('Goku vs Vegeta','Dragon Ball Z'),V('Naruto vs Sasuke (Vallée de la Fin)','Naruto Shippuden'),V('Luffy vs Kaido','One Piece'),V('Levi vs Titan Bestial','L\'Attaque des Titans'),
+  V('Gojo vs Sukuna','Jujutsu Kaisen'),V('Tanjiro vs Rui','Demon Slayer'),V('Saitama vs Boros','One Punch Man'),V('Ichigo vs Byakuya','Bleach'),
+  V('Gon vs Pitou','Hunter x Hunter'),V('Edward vs Envy','Fullmetal Alchemist'),V('Deku vs Overhaul','My Hero Academia'),V('Killua vs Illumi','Hunter x Hunter'),
+  V('Rock Lee vs Gaara','Naruto'),V('Zoro vs Mihawk','One Piece'),V('Alucard vs Luke Valentine','Hellsing'),V('Kenshin vs Shishio','Samurai X'),V('Goku vs Jiren','Dragon Ball Super'),V('Gojo vs Toji','Jujutsu Kaisen'),V('Eren vs Reiner',"L'Attaque des Titans"),V('Mikasa et Levi vs Titan Femelle',"L'Attaque des Titans"),V('Naruto vs Pain','Naruto Shippuden'),V('Rengoku vs Akaza','Demon Slayer'),V('Tanjiro et Zenitsu vs Gyutaro','Demon Slayer'),V('Yuji vs Mahito','Jujutsu Kaisen'),V('Meliodas vs Estarossa','Seven Deadly Sins'),V('Natsu vs Gajeel','Fairy Tail'),V('Asta vs Dante','Black Clover'),V('Mob vs Toichiro','Mob Psycho 100'),V('Kaneki vs Jason','Tokyo Ghoul'),V('Jotaro vs DIO',"JoJo's Bizarre Adventure"),V('Giorno vs Diavolo',"JoJo's Bizarre Adventure"),V('Light vs L','Death Note')]},
+ {title:'Scènes cultes de films',type:'video',icon:'🎬',items:[
+  V('Scène du hall','Matrix'),V('Le Joker et l\'interrogatoire','The Dark Knight'),V('La bataille du Gouffre de Helm','Le Seigneur des Anneaux'),V('Duel final Obi-Wan vs Anakin','Star Wars'),
+  V('Scène du restaurant','Heat'),V('Course de chars','Ben-Hur'),V('Poursuite du camion','Mad Max Fury Road'),V('Combat dans le couloir','Old Boy'),
+  V('Le rêve en rotation','Inception'),V('Scène du dîner','Pulp Fiction'),V('Le discours','Gladiator'),V('Le T-Rex','Jurassic Park'),
+  V('Combat Neo vs Smith','Matrix Revolutions'),V('Le portail','Avengers Endgame'),V('Duel mexicain','Le Bon, la Brute et le Truand'),V('La scène du bus','Speed')]},
+ {title:'Quel est le meilleur aliment ?',type:'food',icon:'🍕',items:[
+  ['Pizza','🍕'],['Burger','🍔'],['Sushi','🍣'],['Tacos','🌮'],['Pâtes','🍝'],['Frites','🍟'],['Croissant','🥐'],['Glace','🍨'],
+  ['Poulet frit','🍗'],['Ramen','🍜'],['Crêpe','🥞'],['Kebab','🥙'],['Chocolat','🍫'],['Fromage','🧀'],['Steak','🥩'],['Donut','🍩']].map(([name,emoji])=>({name,emoji,src:'',url:''}))},
+ {title:'Meilleur fruit',type:'food',icon:'🍓',items:[
+  ['Fraise','🍓'],['Mangue','🥭'],['Pastèque','🍉'],['Banane','🍌'],['Pomme','🍎'],['Ananas','🍍'],['Raisin','🍇'],['Cerise','🍒']].map(([name,emoji])=>({name,emoji,src:'',url:''}))}
+];
+
+/* ---------- Routeur ---------- */
+let S=null; // tournoi en cours
+function go(v,a){window.scrollTo(0,0);({home,create,play,result,tierv:tierView,blindv:blindView})[v](a)}
+
+function home(){
+  const mine=store.get();
+  app.innerHTML=`<h2>Choisis ton tournoi</h2>
+  <p class="hint">Duels en tête-à-tête : vidéos (combats d'anime, scènes de films…) ou aliments (sans vidéo). Chaque vote fait avancer le bracket jusqu'au vainqueur.</p>
+  <h3>Modèles</h3><div class="grid">${PRESETS.map((p,i)=>tile(p,`PRESETS[${i}]`)).join('')}</div>
+  <h3 style="margin-top:28px">Mes brackets</h3>
+  <div class="grid">${mine.length?mine.map((p,i)=>tile(p,`store.get()[${i}]`,`<button onclick="event.stopPropagation();del(${i})">🗑</button> <button onclick="event.stopPropagation();exportJSON(${i})">⬇</button> <button onclick="event.stopPropagation();edit(${i})">✏️</button>`)).join(''):'<p class="hint">Aucun pour l\'instant — crée le tien !</p>'}</div>`;
+}
+const tile=(p,ref,extra='')=>`<div class="tile"><div class="big">${p.icon||'🏆'}</div><h3>${esc(p.title)}</h3>
+ <span class="badge ${p.type}">${p.type==='video'?'🎞 Vidéo':'🍽 Aliments'}</span><small>${p.items.length} participants</small>
+ <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="pri" onclick="start(${ref})">⚔️ Bracket</button>${p.type==='video'?`<button onclick="autoLinks(${ref})">🔗 Trouver les vidéos</button>`:''}<button onclick="tierlist(${ref})">📊 Tierlist</button><button onclick="blind(${ref})">🎧 Blind test</button></div><div style="margin-top:8px">${extra}</div></div>`;
+function del(i){const a=store.get();if(confirm('Supprimer ?')){a.splice(i,1);store.set(a);home()}}
+function exportJSON(i){const b=new Blob([JSON.stringify(store.get()[i],null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bracket.json';a.click()}
+function importJSON(){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{const p=JSON.parse(await f.files[0].text());if(!p.items||!p.title)throw 0;const a=store.get();a.push(p);store.set(a);home()}catch{alert('Fichier invalide')}};f.click()}
+
+/* ---------- Création / édition ---------- */
+let editIdx=null,draft=null;
+function edit(i){editIdx=i;draft=JSON.parse(JSON.stringify(store.get()[i]));create()}
+function create(){
+  if(!draft||editIdx===null&&!draft._keep)draft=draft||{title:'',type:'video',icon:'🏆',items:[]};
+  if(typeof arguments[0]==='undefined'&&draft._keep===undefined&&editIdx===null){draft={title:'',type:'video',icon:'🏆',items:[]}}
+  while(draft.items.length<8)draft.items.push({name:'',src:'',url:'',emoji:''});
+  renderForm();
+}
+function renderForm(){
+  const v=draft.type==='video';
+  app.innerHTML=`<h2>${editIdx===null?'Créer':'Modifier'} un bracket</h2>
+  <label>Titre</label><input id="t" value="${esc(draft.title)}" placeholder="Ex : Meilleur combat de shonen">
+  <div style="display:flex;gap:12px"><div style="flex:1"><label>Type</label><select id="ty" onchange="syncDraft();draft.type=this.value;renderForm()">
+   <option value="video" ${v?'selected':''}>🎞 Vidéos (liens YouTube)</option><option value="food" ${!v?'selected':''}>🍽 Aliments (sans vidéo)</option></select></div>
+   <div style="flex:1"><label>Icône</label><input id="ic" value="${esc(draft.icon)}" maxlength="4"></div></div>
+  <label>Participants (4 minimum — 2, 4, 8, 16, 32… idéal ; sinon des qualifiés d'office sont ajoutés)</label>
+  <div id="rows">${draft.items.map((it,i)=>`<div class="row">
+    <input data-k="name" data-i="${i}" placeholder="Nom" value="${esc(it.name)}">
+    ${v?`<input data-k="url" data-i="${i}" placeholder="Lien YouTube ou .mp4" value="${esc(it.url)}">
+    <input data-k="src" data-i="${i}" placeholder="Œuvre" value="${esc(it.src)}">`
+    :`<input data-k="emoji" data-i="${i}" placeholder="Emoji 🍕" value="${esc(it.emoji)}"><input data-k="img" data-i="${i}" placeholder="URL image (option)" value="${esc(it.img||'')}">`}
+  </div>`).join('')}</div>
+  <button onclick="syncDraft();draft.items.push({name:'',src:'',url:'',emoji:''});renderForm()">+ Ligne</button>
+  ${v?'<p class="hint">Astuce : ajoute <code>?t=30</code> au lien pour démarrer à 30 s. Un clip sans lien affiche un bouton de recherche YouTube.</p>':''}
+  <p><button class="pri" onclick="saveDraft()">Enregistrer & jouer</button> <button onclick="editIdx=null;draft=null;go('home')">Annuler</button></p>`;
+}
+function syncDraft(){
+  draft.title=$('#t').value;draft.icon=$('#ic').value||'🏆';
+  document.querySelectorAll('#rows input').forEach(e=>draft.items[e.dataset.i][e.dataset.k]=e.value);
+}
+function saveDraft(){
+  syncDraft();draft.type=$('#ty').value;
+  draft.items=draft.items.filter(i=>i.name.trim());delete draft._keep;
+  if(!draft.title.trim()||draft.items.length<2)return alert('Un titre et au moins 2 participants.');
+  const a=store.get();if(editIdx!==null)a[editIdx]=draft;else a.push(draft);store.set(a);
+  const d=draft;editIdx=null;draft=null;start(d);
+}
+
+/* ---------- Tournoi ---------- */
+async function start(p){
+  if(p.type==='video'){
+    const todo=p.items.filter(it=>!it.url&&!LK[it.q||it.name+' '+it.src]);
+    for(let i=0;i<todo.length;i++){const it=todo[i],q=it.q||it.name+' '+it.src;
+      app.innerHTML=`<h2>🎞 Préparation des vidéos…</h2><div class="prog"><div style="width:${i/todo.length*100}%"></div></div><p class="hint">${i+1}/${todo.length} : ${esc(it.name)}</p>`;
+      try{const r=await fetch('/api/find?q='+encodeURIComponent(q+' full fight scene'));if(!r.ok)break;const j=await r.json();
+        if(j.url){LK[q]=j.url;localStorage.cb_links=JSON.stringify(LK)}}catch{break}}
+  }
+  start0(p);
+}
+function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m&&m[1]}
+function ytStart(u){const m=String(u||'').match(/[?&#](?:t|start)=(\d+)/);return m?m[1]:0}
+function start0(p){
+  const items=[...p.items].sort(()=>Math.random()-.5);
+  let n=2;while(n<items.length)n*=2;
+  while(items.length<n)items.push(null); // byes
+  // répartir les byes : un bye face à chaque tête de série
+  const seeded=[];const real=items.filter(Boolean),byes=n-real.length;
+  for(let i=0;i<real.length;i++){seeded.push(real[i]);if(i<byes)seeded.push(null)}
+  S={p,round:[seeded],r:0,m:0,hist:[],total:n-1-byes};
+  advanceByes();go('play');
+}
+function advanceByes(){ // résout automatiquement les qualifiés d'office
+  for(;;){
+    const cur=S.round[S.r];
+    if(S.m*2>=cur.length){ // fin de tour
+      const next=S.hist[S.r].map(h=>h.w);
+      if(next.length===1){return}
+      S.round.push(next);S.r++;S.m=0;continue;
+    }
+    S.hist[S.r]=S.hist[S.r]||[];
+    const a=cur[S.m*2],b=cur[S.m*2+1];
+    if(a&&b)return;
+    S.hist[S.r].push({a,b,w:a||b,bye:true});S.m++;
+  }
+}
+function roundName(){const sz=S.round[S.r].length;return sz===2?'Finale':sz===4?'Demi-finales':sz===8?'Quarts de finale':'Tour de '+sz}
+function mediaFor(it,type){
+  const u=it.url||LK[(it.q||it.name+' '+it.src)]||'',id=ytId(u);
+  if(id)return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${ytStart(u)}&rel=0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  if(/\.(mp4|webm)(\?|$)/i.test(u))return `<div class="vid"><video src="${esc(u)}" controls playsinline style="width:100%;height:100%"></video></div>`;
+  if(type==='video')return `<div class="vid"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q||it.name+' '+it.src)}">⚠️ Vidéo non trouvée (serveur + clé YouTube requis) — chercher sur YouTube</a></div>`;
+  return `<div class="food-art">${it.img?`<img src="${esc(it.img)}" alt="">`:esc(it.emoji||'🍽')}</div>`;
+}
+function side(it,k){
+  return `<div class="side">${mediaFor(it,S.p.type)}<h3>${esc(it.name)}</h3><div class="src">${esc(it.src||'')}</div><button class="pri" onclick="vote(${k})">Voter pour lui ✔</button></div>`;
+}
+function play0(){
+  const cur=S.round[S.r],a=cur[S.m*2],b=cur[S.m*2+1];
+  const done=S.hist.flat().filter(h=>!h.bye).length;
+  app.innerHTML=`<h2>${esc(S.p.icon||'')} ${esc(S.p.title)}</h2><div class="hint">${roundName()} — duel ${S.m+1}/${cur.length/2}</div>
+  <div class="prog"><div style="width:${done/S.total*100}%"></div></div>
+  <div class="duel">${side(a,0)}<div class="vs">VS</div>${side(b,1)}</div>
+  <p style="text-align:center"><button onclick="undo()">↩ Annuler le dernier vote</button> <button onclick="go('home')">Quitter</button></p>`;
+}
+function vote(k){
+  const cur=S.round[S.r],a=cur[S.m*2],b=cur[S.m*2+1];
+  S.hist[S.r].push({a,b,w:k?b:a});S.m++;advanceByes();
+  const last=S.hist[S.hist.length-1];
+  if(S.round[S.r].length===2&&S.m>=1)return go('result');
+  go('play');
+}
+function undo(){
+  // simple : relance depuis l'historique sans le dernier vote réel
+  const flat=[];S.hist.forEach((r,i)=>r.forEach(h=>{if(!h.bye)flat.push(h)}));
+  if(!flat.length)return;flat.pop();
+  const picks=flat.map(h=>h.w===h.a?0:1);
+  const p=S.p,r0=S.round[0];
+  S={p,round:[r0],r:0,m:0,hist:[],total:S.total};advanceByes();
+  for(const k of picks){const cur=S.round[S.r];S.hist[S.r].push({a:cur[S.m*2],b:cur[S.m*2+1],w:k?cur[S.m*2+1]:cur[S.m*2]});S.m++;advanceByes()}
+  go('play');
+}
+function result(){if(L){L.es.close();L=null}
+  const champ=S.hist[S.hist.length-1][0].w;
+  const names=['Tour 1'];
+  app.innerHTML=`<div class="champ"><div class="crown">🏆</div><h2>Vainqueur : ${esc(champ.name)}</h2><div class="hint">${esc(champ.src||'')}</div>
+  <div style="max-width:560px;margin:16px auto">${S.p.type==='video'?'':''}${side(champ,0).replace(/<button.*?<\/button>/,'')}</div>
+  <button class="pri" onclick="start(S.p)">Rejouer</button> <button onclick="go('home')">Accueil</button></div>
+  <h2>Bracket complet</h2><div class="rounds">${S.hist.map((r,i)=>`<div class="rd"><b class="hint">Tour ${i+1}</b>${r.map(h=>`<div class="m"><div class="${h.w===h.a?'w':'l'}">${esc(h.a?.name||'—')}</div><div class="${h.w===h.b?'w':'l'}">${esc(h.b?.name||'—')}</div></div>`).join('')}</div>`).join('')}</div>`;
+}
+
+/* ---------- Vote en direct (nécessite server.js) ---------- */
+const LK=JSON.parse(localStorage.cb_links||'{}');
+async function autoLinks(p){
+  const todo=p.items.filter(it=>!it.url&&!LK[it.q||it.name+' '+it.src]);
+  for(let i=0;i<todo.length;i++){const it=todo[i],q=it.q||it.name+' '+it.src;
+    app.innerHTML=`<h2>🔗 Recherche des vidéos…</h2><div class="prog"><div style="width:${i/todo.length*100}%"></div></div><p class="hint">${i+1}/${todo.length} : ${esc(q)}</p>`;
+    try{const r=await fetch('/api/find?q='+encodeURIComponent(q+' scene'));const j=await r.json();
+      if(!r.ok){alert(r.status===501?"Clé YouTube manquante : lance le serveur avec YOUTUBE_API_KEY=ta_clé node server.js":"Erreur : "+j.error);break}
+      if(j.url){LK[q]=j.url;localStorage.cb_links=JSON.stringify(LK)}
+    }catch{alert("Serveur introuvable : ouvre http://localhost:3000 après « node server.js ».");break}}
+  home();
+}
+let L=null;
+function play(){play0();app.insertAdjacentHTML('beforeend',liveHTML());liveAfter()}
+function liveHTML(){return L?'<div class="live" id="live"></div>':'<div class="live"><button onclick="liveStart()">📡 Lancer le vote en direct (public / chat)</button> <span class="hint">nécessite le serveur : node server.js</span></div>'}
+async function liveStart(){
+  try{const r=await fetch('/api/room',{method:'POST'});if(!r.ok)throw 0;const j=await r.json();
+    L={code:j.code,key:j.key,d:null};const es=new EventSource('/api/room/'+j.code+'/events');
+    es.onmessage=e=>{L.d=JSON.parse(e.data);paintLive()};L.es=es;go('play');
+  }catch{alert("Serveur introuvable : lance « node server.js » puis ouvre http://localhost:3000 (le vote en direct ne marche pas depuis un fichier ouvert directement).")}
+}
+function pushDuel(){if(!L||!S)return;const c=S.round[S.r],a=c[S.m*2],b=c[S.m*2+1];if(!a||!b)return;
+  fetch(`/api/room/${L.code}/duel`,{method:'POST',body:JSON.stringify({key:L.key,label:roundName(),a:a.name,b:b.name})})}
+function liveAfter(){pushDuel();paintLive()}
+function paintLive(){
+  const el=$('#live');if(!el||!L)return;const d=L.d||{votes:[0,0],total:0,a:'',b:''},link=location.origin+'/v/'+L.code,t=d.total||1;
+  el.innerHTML=`<b>📡 Salon ${L.code}</b> — lien spectateurs : <code>${esc(link)}</code> <button onclick="navigator.clipboard.writeText('${esc(link)}')">Copier</button>
+  <div class="bar"><i style="width:${d.votes[0]/t*100}%"></i><span>${esc(d.a)} : ${d.votes[0]}</span></div>
+  <div class="bar"><i style="width:${d.votes[1]/t*100}%"></i><span>${esc(d.b)} : ${d.votes[1]}</span></div>
+  <button class="pri" onclick="liveValidate()">Valider le gagnant du public (${d.total} votes)</button> <button onclick="L.es.close();L=null;play()">Arrêter</button>`;
+}
+function liveValidate(){const v=(L.d||{votes:[0,0]}).votes;vote(v[0]===v[1]?(Math.random()<.5?0:1):(v[0]>v[1]?0:1))}
+function spectate(code){
+  document.querySelector('header').style.display='none';
+  const me=localStorage.vid||(localStorage.vid=Math.random().toString(36).slice(2));let seq=-1,voted=null,last=null;
+  const draw=d=>{last=d;if(d.seq!==seq){seq=d.seq;voted=null}
+    const t=d.total||1;
+    $('#sp').innerHTML=!d.a?'<p class="hint">En attente du prochain duel…</p>':`<div class="hint">${esc(d.label)}</div>`+[d.a,d.b].map((n,k)=>
+     `<button class="big2 ${voted===k?'pri':''}" ${d.open?'':'disabled'} onclick="spVote(${k})">${esc(n)}</button><div class="bar"><i style="width:${d.votes[k]/t*100}%"></i><span>${d.votes[k]} votes</span></div>`).join('')+(voted!==null?'<p class="hint">Vote enregistré ✔ (tu peux changer)</p>':'');};
+  window.spVote=k=>{voted=k;fetch(`/api/room/${code}/vote`,{method:'POST',body:JSON.stringify({voter:me,choice:k})});draw(last)};
+  app.innerHTML=`<div class="champ"><h2>⚔️ Salon ${esc(code)}</h2><div id="sp"></div></div>`;
+  new EventSource(`/api/room/${code}/events`).onmessage=e=>draw(JSON.parse(e.data));
+}
+
+/* ---------- Tierlist ---------- */
+let T=null;
+const TIERS=[['S','#ff7f7f'],['A','#ffbf7f'],['B','#ffff7f'],['C','#7fff7f'],['D','#7fbfff']];
+function tierlist(p){T={p,as:p.items.map(()=>'pool'),sel:null};go('tierv')}
+function chip(it,i){const id=ytId(it.url||LK[it.q||it.name+' '+it.src]);
+  const pic=id?`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">`:it.img?`<img src="${esc(it.img)}" alt="">`:`<b>${esc(it.emoji||'🎞')}</b>`;
+  return `<div class="chip ${T.sel===i?'sel':''}" draggable="true" ondragstart="event.dataTransfer.setData('t',${i})" onclick="event.stopPropagation();tsel(${i})">${pic}<span>${esc(it.name)}</span></div>`}
+function tierView(){
+  const row=(k,label,col)=>`<div class="tr" ondragover="event.preventDefault()" ondrop="tdrop(event,'${k}')" onclick="tput('${k}')"><div class="tl" style="background:${col}">${label}</div><div class="tc">${T.p.items.map((it,i)=>T.as[i]===k?chip(it,i):'').join('')}</div></div>`;
+  app.innerHTML=`<h2>📊 Tierlist : ${esc(T.p.title)}</h2><p class="hint">Clique un élément puis une ligne, ou glisse-dépose.</p>
+  ${TIERS.map(([k,c])=>row(k,k,c)).join('')}<h3>À classer</h3>${row('pool','?','#555')}
+  <p><button class="pri" onclick="tcopy()">Copier le résultat</button> <button onclick="tierlist(T.p)">Réinitialiser</button> <button onclick="go('home')">Accueil</button></p>`;
+}
+function tsel(i){T.sel=T.sel===i?null:i;tierView()}
+function tput(k){if(T.sel!==null){T.as[T.sel]=k;T.sel=null;tierView()}}
+function tdrop(e,k){e.preventDefault();T.as[+e.dataTransfer.getData('t')]=k;T.sel=null;tierView()}
+function tcopy(){const t=T.p.title+'\n'+TIERS.map(([k])=>k+' : '+T.p.items.filter((_,i)=>T.as[i]===k).map(i=>i.name).join(', ')).join('\n');navigator.clipboard.writeText(t);alert('Copié !')}
+
+/* ---------- Blind test ---------- */
+let B=null;
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function blind(p){
+  const q=p.items.filter(it=>p.type==='food'||ytId(it.url||LK[it.q||it.name+' '+it.src])||/\.(mp4|webm)/i.test(it.url));
+  if(p.items.length<4||q.length<1)return alert('Il faut au moins 4 participants et, pour les vidéos, des liens renseignés (✏️ Modifier).');
+  B={p,q:shuf(q),i:0,score:0,ch:null,done:false};go('blindv');
+}
+function blindView(){
+  if(B.i>=B.q.length){app.innerHTML=`<div class="champ"><div class="crown" style="font-size:70px">🎧</div><h2>Score : ${B.score} / ${B.q.length}</h2><button class="pri" onclick="blind(B.p)">Rejouer</button> <button onclick="go('home')">Accueil</button></div>`;return}
+  const it=B.q[B.i];B.done=false;
+  B.ch=shuf([it,...shuf(B.p.items.filter(x=>x!==it)).slice(0,3)]);
+  app.innerHTML=`<h2>🎧 Blind test — ${esc(B.p.title)}</h2><div class="hint">Question ${B.i+1}/${B.q.length} · score ${B.score}</div>
+  <div style="max-width:620px;margin:auto">${mediaFor({...it,name:'?',q:'',src:''},B.p.type==='video'?'x':'food')}
+  <div style="margin-top:12px">${B.ch.map((c,k)=>`<button class="big2 ch" onclick="bAns(${k})">${esc(c.name)}</button>`).join('')}</div>
+  <button id="nx" class="pri" style="display:none" onclick="B.i++;blindView()">Suivant →</button></div>`;
+}
+function bAns(k){
+  if(B.done)return;B.done=true;const it=B.q[B.i];if(B.ch[k]===it)B.score++;
+  document.querySelectorAll('.ch').forEach((b,j)=>b.classList.add(B.ch[j]===it?'ok':(j===k?'ko':'x')));
+  $('#nx').style.display='block';
+}
+
+/* ---------- Démarrage ---------- */
+const mm=location.pathname.match(/^\/v\/(\w+)/);
+if(mm)spectate(mm[1].toUpperCase());else home();
+</script>
+</body>
+</html>
